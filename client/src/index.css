@@ -1,56 +1,80 @@
 :root {
-  --bg-color: rgb(255, 255, 255);
-  --border-color: rgb(230, 229, 229);
-  --border-color-a: rgba(0, 0, 0, 0.1);
-  --text-color: rgb(112, 112, 112);
-  --ai-dark: rgb(33, 33, 33);
-  --nav-item-color: rgb(109, 48, 171);
-  --primary-bt-color: rgb(164, 113, 215);
-  /* --nav-item-color: rgb(109, 48, 171); */
-  --nav-item-bg-color: rgb(245, 234, 255);
-  --nav-item-bg-hover-color: rgba(245, 234, 255, 0.9);
-  --nav-dp-color: rgba(109, 48, 171, 0.1);
-  --grey-240: rgb(240, 240, 240);
-  --grey-200: rgb(200, 200, 200);
-  --grey-100: rgb(140, 140, 140);
-  --red-color: rgb(239, 118, 118);
-  --button-color: rgb(112, 112, 112);
-  --button-text-color: rgb(255, 255, 255);
-  --green-color: rgb(0, 200, 83);
+  --bg-canvas: #f5f7fb;
+  --bg-color: #ffffff;
+  --surface-color: #ffffff;
+  --surface-elevated: #f8fafc;
+  --border-color: #e2e8f0;
+  --border-color-a: rgba(15, 23, 42, 0.08);
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+  --ai-dark: #0f172a;
+  --accent-primary: #6d28d9;
+  --accent-secondary: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  --nav-item-color: #5b21b6;
+  --primary-bt-color: #6d28d9;
+  --nav-item-bg-color: rgba(109, 40, 217, 0.1);
+  --nav-item-bg-hover-color: rgba(109, 40, 217, 0.06);
+  --nav-dp-color: rgba(109, 40, 217, 0.12);
+  --focus-ring: rgba(109, 40, 217, 0.18);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --grey-240: #f1f5f9;
+  --grey-200: #cbd5e1;
+  --grey-100: #64748b;
+  --red-color: #ef4444;
+  --button-color: #475569;
+  --button-text-color: #ffffff;
+  --green-color: #10b981;
 }
 
 [data-theme="dark"] {
-  --bg-color: rgb(33, 33, 33);
-  --border-color: rgb(60, 60, 60);
-  --border-color-a: rgba(255, 255, 255, 0.1);
-  --text-color: rgb(200, 200, 200);
-  --ai-dark: rgb(255, 255, 255);
-  --nav-item-color: rgb(200, 200, 200);
-  --nav-item-bg-color: rgb(60, 60, 60);
-  --nav-item-bg-hover-color: rgba(60, 60, 60, 0.9);
-  --nav-dp-color: rgba(200, 200, 200, 0.1);
-  --grey-240: rgb(60, 60, 60);
-  --grey-200: rgb(100, 100, 100);
-  --grey-100: rgb(140, 140, 140);
+  --bg-canvas: #0b0f19;
+  --bg-color: #111827;
+  --surface-color: #151e2e;
+  --surface-elevated: #1e293b;
+  --border-color: rgba(148, 163, 184, 0.16);
+  --border-color-a: rgba(255, 255, 255, 0.08);
+  --text-color: #f1f5f9;
+  --text-muted: #94a3b8;
+  --ai-dark: #f8fafc;
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #a78bfa;
+  --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  --nav-item-color: #c4b5fd;
+  --primary-bt-color: #7c3aed;
+  --nav-item-bg-color: rgba(139, 92, 246, 0.18);
+  --nav-item-bg-hover-color: rgba(139, 92, 246, 0.1);
+  --nav-dp-color: rgba(139, 92, 246, 0.2);
+  --focus-ring: rgba(139, 92, 246, 0.28);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --grey-240: #1e293b;
+  --grey-200: #475569;
+  --grey-100: #94a3b8;
+  --button-color: #334155;
+  --green-color: #10b981;
 }
 
 ::-webkit-scrollbar {
-  width: 0.5rem;
-  padding-left: 0.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
 }
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--grey-200);
-  border-radius: 0.5rem;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: var(--grey-240);
-  border-radius: 0.5rem;
+  background-color: transparent;
 }
 
 ::placeholder {
-  color: var(--grey-200);
+  color: var(--text-muted);
+  opacity: 0.8;
 }
 
 html {
@@ -58,28 +82,37 @@ html {
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
-  font-size: 1.6rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
   padding: 1rem;
   position: relative;
   height: 100vh;
-  background-color: var(--bg-color) !important;
-  transition: background-color 0.5s;
+  background-color: var(--bg-canvas) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
   color: var(--text-color) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   #root {
     height: 100%;
   }
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
 .layout {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
 .add-notes-button {
-  position: absolute !important;  
+  position: absolute !important;
   bottom: 2rem;
   right: 2rem;
 }
@@ -89,12 +122,24 @@ body {
 }
 
 .modal-content {
-  background-color: var(--bg-color) !important;
+  background-color: var(--surface-color) !important;
   color: var(--text-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border-color) !important;
+}
+
+.btn-close {
+  filter: invert(0.5);
 }
 
 button.disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 

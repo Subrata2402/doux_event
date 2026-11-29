@@ -1,18 +1,33 @@
 .selected-item {
-  background-color: var(--grey-240) !important;
+  background-color: var(--nav-item-bg-color) !important;
+  color: var(--nav-item-color) !important;
+  font-weight: 600 !important;
 }
 
-
 .MuiPaper-root.MuiPopover-paper.MuiMenu-paper {
-  background-color: var(--bg-color) !important;
+  background-color: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 1rem !important;
+  box-shadow: var(--shadow-lg) !important;
   max-height: 20rem !important;
   overflow: auto !important;
+  padding: 0.35rem !important;
 
   &::before {
-    background-color: var(--bg-color) !important;
+    background-color: var(--surface-color) !important;
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
   }
 
   li {
     color: var(--text-color) !important;
+    border-radius: 0.6rem !important;
+    margin: 0.125rem 0 !important;
+    font-size: 0.95rem !important;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: var(--nav-item-bg-hover-color) !important;
+    }
   }
 }

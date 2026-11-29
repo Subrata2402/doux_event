@@ -12,7 +12,7 @@ import Confirmation from '../Confirmation';
 import customSnackBar from '../snackbar/CustomSnackBar';
 import { IoMdAddCircleOutline } from "react-icons/io";
 import { IoMdAddCircle } from "react-icons/io";
-import StyledMenu from '../menu/StyledMenu';
+import CustomDropDown from '../../custom/drop_down/CustomDropDown';
 
 function SideBar() {
   const location = useLocation();
@@ -21,20 +21,9 @@ function SideBar() {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const [menuList, setMenuList] = useState([
-    { text: 'Logout', icon: <MdLogout color='var(--text-color)' size={20} /> }
-  ]);
+  const menuList = [
+    { label: 'Logout', value: 'logout', icon: <MdLogout color='var(--text-color)' size={18} /> }
+  ];
 
   /**
    * Handles the user logout process.
@@ -53,7 +42,6 @@ function SideBar() {
     setProfileDetails({});
     navigate('/auth/signin');
     customSnackBar('Logged out successfully');
-    handleClose();
   };
 
   return (
@@ -122,16 +110,17 @@ function SideBar() {
         {
           isLoggedIn ?
             <>
-              <div className="profile-avatar" onClick={handleClick}>{profileDetails.name[0]?.toUpperCase()}</div>
-              <StyledMenu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                onClick={handleClose}
-                id="sort-menu"
-                menuList={menuList}
-                onMenuItemClick={() => setShowModal(true)}
-                width="15rem"
+              <CustomDropDown
+                items={menuList}
+                setValue={() => setShowModal(true)}
+                width="auto"
+                menuWidth="12rem"
+                direction="up"
+                align="left"
+                showCheck={false}
+                trigger={
+                  <div className="profile-avatar">{profileDetails.name[0]?.toUpperCase()}</div>
+                }
               />
               <Tooltip title={profileDetails.name} placement='top'>
                 <div className="profile-name">{profileDetails.name}</div>

@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
-import { BiSearchAlt } from "react-icons/bi";
+import React from 'react';
+import { BiSearchAlt, BiCategory } from "react-icons/bi";
 import { MdClear } from "react-icons/md";
 import './Header.scss';
 import { IconButton } from '@mui/material';
-import StyledMenu from '../menu/StyledMenu';
-import { BiCategory } from "react-icons/bi";
 import CustomDatePicker from '../../custom/date_picker/CustomDatePicker';
+import CustomDropDown from '../../custom/drop_down/CustomDropDown';
 import { categories } from '../../utils/data';
 
 /**
@@ -22,41 +21,6 @@ import { categories } from '../../utils/data';
  * @returns {JSX.Element} The rendered Header component.
  */
 function Header(props) {
-
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const [menuList, setMenuList] = useState(categories);
-
-  /**
-   * Handles the click event on a menu item.
-   * Updates the menu list to mark the clicked item as selected and sets the category.
-   * Closes the menu after updating the state.
-   *
-   * @param {number} index - The index of the clicked menu item.
-   */
-  const onMenuItemClick = (index) => {
-    const updatedMenuList = menuList.map((item, i) => {
-      if (i === index) {
-        item.isSelected = true;
-        props.setCategory(item.text);
-      } else {
-        item.isSelected = false;
-      }
-      return item;
-    });
-    setMenuList(updatedMenuList);
-    handleClose();
-  }
-
   return (
     <div className="events-header">
       <div className="search-bar">
@@ -80,24 +44,15 @@ function Header(props) {
       </div>
       <div className="filter-options">
         <CustomDatePicker date={props.date} setDate={props.setDate} />
-        <input type="text" className='category-picker' onClick={handleClick} readOnly value={props.category === 'None' ? 'Select Category' : props.category} />
-        <IconButton
-          aria-label="delete"
-          size="small"
-          onClick={handleClick}
-          className='category-icon-button'
-        >
-          <BiCategory className='category-icon' size={25} />
-        </IconButton>
-        <StyledMenu
-          anchorEl={anchorEl}
-          open={open}
-          onClose={handleClose}
-          onClick={handleClose}
-          id="sort-menu"
-          menuList={menuList}
-          onMenuItemClick={onMenuItemClick}
-          width="15rem"
+        <CustomDropDown
+          items={categories.map((item) => item.text)}
+          value={props.category === 'None' ? '' : props.category}
+          setValue={(val) => props.setCategory(val || 'None')}
+          placeholder="Select Category"
+          width="13rem"
+          menuWidth="14rem"
+          align="right"
+          compactIcon={<BiCategory size={20} />}
         />
       </div>
 

@@ -1,10 +1,188 @@
-.MuiFormControl-root.MuiTextField-root {
-  width: 100% !important;
+.custom-time-picker {
+  position: relative;
+  width: 100%;
+
+  .ctp-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.85rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent-secondary);
+    }
+
+    &.open {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .ctp-icon {
+      color: var(--nav-item-color);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ctp-value {
+      flex: 1;
+      text-align: left;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &.is-placeholder {
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+    }
+
+    .ctp-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border-radius: 50%;
+      padding: 0.15rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-color: var(--nav-item-bg-color);
+        color: var(--nav-item-color);
+      }
+    }
+  }
+
+  .ctp-popover {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 1200;
+    width: 16.5rem;
+    padding: 0.85rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 1.1rem;
+    box-shadow: var(--shadow-lg);
+    animation: ctp-fade-in 0.15s ease-out;
+
+    .ctp-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 0.5rem;
+
+      .ctp-column {
+        display: flex;
+        flex-direction: column;
+
+        .ctp-col-label {
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+          text-align: center;
+          margin-bottom: 0.4rem;
+        }
+
+        .ctp-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          max-height: 12.5rem;
+          overflow-y: auto;
+          padding-right: 0.15rem;
+        }
+
+        .ctp-option {
+          width: 100%;
+          padding: 0.4rem 0.25rem;
+          border: none;
+          border-radius: 0.55rem;
+          background: transparent;
+          color: var(--text-color);
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.15s ease, color 0.15s ease;
+
+          &:hover:not(.selected) {
+            background-color: var(--nav-item-bg-hover-color);
+            color: var(--nav-item-color);
+          }
+
+          &.selected {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(109, 40, 217, 0.28);
+          }
+        }
+      }
+    }
+
+    .ctp-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-color);
+
+      .ctp-footer-actions {
+        display: flex;
+        gap: 0.35rem;
+      }
+
+      .ctp-footer-btn {
+        background: transparent;
+        border: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--nav-item-color);
+        padding: 0.3rem 0.65rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+          background-color: var(--nav-item-bg-color);
+        }
+
+        &.muted {
+          color: var(--text-muted);
+        }
+
+        &.primary {
+          background: var(--accent-gradient);
+          color: #ffffff;
+
+          &:hover {
+            opacity: 0.92;
+          }
+        }
+      }
+    }
+  }
 }
 
-.MuiButtonBase-root.MuiButton-root {
-  background-color: var(--button-color);
-  color: var(--button-text-color);
-  border-radius: 0.5rem;
-  font-weight: 600;
+@keyframes ctp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

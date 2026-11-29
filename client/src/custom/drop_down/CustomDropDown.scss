@@ -1,16 +1,204 @@
-.MuiFormControl-root {
-  margin: 0 !important;
-  width: 100% !important;
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+
+  .cdd-custom-trigger {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .cdd-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.85rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent-secondary);
+    }
+
+    &.open {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .cdd-compact-icon {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--nav-item-color);
+    }
+
+    .cdd-value {
+      flex: 1;
+      text-align: left;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &.is-placeholder {
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+    }
+
+    .cdd-chevron {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+
+      &.rotated {
+        transform: rotate(180deg);
+        color: var(--nav-item-color);
+      }
+    }
+  }
+
+  &.size-sm {
+    width: auto;
+
+    .cdd-trigger {
+      padding: 0.28rem 0.55rem;
+      border-radius: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: var(--surface-elevated);
+      box-shadow: none;
+      gap: 0.25rem;
+
+      .cdd-chevron {
+        font-size: 1rem;
+      }
+    }
+
+    .cdd-menu {
+      min-width: 7.5rem;
+      max-height: 13rem;
+    }
+  }
+
+  .cdd-menu {
+    position: absolute;
+    z-index: 1300;
+    min-width: 100%;
+    max-height: 17rem;
+    overflow-y: auto;
+    padding: 0.35rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.95rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    animation: cdd-fade-in 0.14s ease-out;
+
+    &.dir-down {
+      top: calc(100% + 0.45rem);
+    }
+
+    &.dir-up {
+      bottom: calc(100% + 0.45rem);
+    }
+
+    &.align-left {
+      left: 0;
+    }
+
+    &.align-right {
+      right: 0;
+    }
+
+    .cdd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border: none;
+      border-radius: 0.65rem;
+      background: transparent;
+      color: var(--text-color);
+      font-size: 0.925rem;
+      font-weight: 500;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover:not(.selected) {
+        background-color: var(--nav-item-bg-hover-color);
+      }
+
+      &.selected {
+        background-color: var(--nav-item-bg-color);
+        color: var(--nav-item-color);
+        font-weight: 600;
+      }
+
+      .cdd-item-content {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        white-space: nowrap;
+      }
+
+      .cdd-item-icon {
+        display: inline-flex;
+        align-items: center;
+        color: var(--nav-item-color);
+      }
+
+      .cdd-check {
+        color: var(--accent-primary);
+        flex-shrink: 0;
+      }
+    }
+  }
 }
 
-.MuiSvgIcon-root.MuiSelect-icon {
-  color: var(--text-color) !important;
+@media screen and (max-width: 1200px) {
+  .custom-dropdown.has-compact {
+    width: auto !important;
+
+    .cdd-trigger {
+      padding: 0.65rem;
+      justify-content: center;
+
+      .cdd-compact-icon {
+        display: inline-flex;
+      }
+
+      .cdd-value,
+      .cdd-chevron {
+        display: none;
+      }
+    }
+  }
 }
 
-.MuiButtonBase-root.MuiMenuItem-root.Mui-selected {
-  background-color: var(--grey-200) !important;
-}
-
-.MuiButtonBase-root.MuiMenuItem-root:hover {
-  background-color: var(--grey-200) !important;
+@keyframes cdd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
