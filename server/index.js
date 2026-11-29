@@ -8,18 +8,18 @@ const getRoutes = require('./routes/get_routes');
 const cookieParser = require('cookie-parser');
 const { createServer } = require('http');
 const setupSocket = require('./socket');
-// const helmet = require('helmet');
-// const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 require('./database/db_connection');
 
-// app.use(helmet());
+app.use(helmet());
 
-// const limiter = rateLimit({
-//     windowMs: 15 * 60 * 1000,
-//     max: 100
-// });
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100
+});
 
-// app.use(limiter);
+app.use(limiter);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -28,6 +28,11 @@ app.use(cors({
   origin: '*',
   methods: ['GET', 'POST'],
 }));
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.status(200).send('Server is healthy');
+});
 
 app.use('/', express.static('public'));
 app.use('/api', postRoutes);
